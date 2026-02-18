@@ -77,8 +77,16 @@ async function closeIssueAsDuplicate(
     {
       state: 'closed',
       state_reason: 'duplicate',
-      labels: ['duplicate']
     }
+  );
+
+  // Add the 'duplicate' label separately to avoid replacing existing labels.
+  // The PATCH endpoint replaces all labels when the 'labels' field is included.
+  await githubRequest(
+    `/repos/${owner}/${repo}/issues/${issueNumber}/labels`,
+    token,
+    'POST',
+    { labels: ['duplicate'] }
   );
 
   await githubRequest(
